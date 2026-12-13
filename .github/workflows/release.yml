@@ -93,13 +93,13 @@ jobs:
         if: env.HAS_OVSX_PAT == 'true'
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
-        run: npx ovsx publish "${{ steps.package.outputs.vsix }}" -p "$OVSX_PAT"
+        run: npx ovsx publish "${{ steps.package.outputs.vsix }}" -p "$OVSX_PAT" --skip-duplicate
 
       - name: Publish to VS Code Marketplace
         if: env.HAS_VSCE_PAT == 'true'
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: npx vsce publish --packagePath "${{ steps.package.outputs.vsix }}"
+        run: npx vsce publish --packagePath "${{ steps.package.outputs.vsix }}" --skip-duplicate
 
       - name: Publish summary
         run: |
